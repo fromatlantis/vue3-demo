@@ -6,6 +6,13 @@
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <link rel="icon" href="<%= BASE_URL %>favicon.ico">
     <title><%= htmlWebpackPlugin.options.title %></title>
+    <!-- <link rel="stylesheet" href="//storage.jd.com/flybyte/ui/design-token-latest.css"> -->
+     <link rel="stylesheet" href="./design-token-latest.css">
+    <!--Element UI样式-->
+    <!-- <link rel="stylesheet" href="/index.css"> -->
+    <!--Element Plus适配-->
+    <link rel="stylesheet" href="./element-plus-adapter-beta.css">
+    <!-- <link rel="stylesheet" href="//storage.jd.com/flybyte/ui/element-plus-adapter-latest.css"> -->
   </head>
   <body>
     <noscript>
@@ -13,5 +20,45 @@
     </noscript>
     <div id="app"></div>
     <!-- built files will be auto injected -->
+     <script>
+      class MyInput extends HTMLElement {
+    constructor() {
+        super();
+        this.attachShadow({ mode: 'open' }); // 使用 Shadow DOM
+        this.input = document.createElement('input');
+        this.shadowRoot.append(this.input);
+
+        // 监听输入事件
+        this.input.addEventListener('input', () => {
+            this.value = this.input.value;
+            this.dispatchEvent(new Event('input')); // 触发输入事件
+        });
+    }
+
+    static get observedAttributes() {
+        return ['value'];
+    }
+
+    attributeChangedCallback(name, oldValue, newValue) {
+        if (name === 'value') {
+          console.log(newValue);
+            this.input.value = newValue; // 更新 input 的值
+        }
+    }
+    connectedCallback() { // 相当于vue的mounted
+        console.log("当 custom element 首次被插入文档 DOM 时，被调用", this)
+      }
+
+    get value() {
+        return this.getAttribute('value');
+    }
+
+    set value(val) {
+        this.setAttribute('value', val);
+    }
+}
+
+customElements.define('ar-input', MyInput);
+     </script>
   </body>
 </html>
